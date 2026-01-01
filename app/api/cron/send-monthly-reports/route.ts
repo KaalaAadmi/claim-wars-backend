@@ -11,7 +11,8 @@ import { DateTime } from "luxon";
 export const GET = async () => {
   try {
     // Fetch all users from Clerk
-    const users = await clerkClient?.users?.getUserList({ limit: 500 }); // Adjust limit as needed
+    const client = await clerkClient();
+    const { data: users } = await client.users.getUserList({ limit: 500 }); // Adjust limit as needed
 
     const monthNames = [
       "January",
